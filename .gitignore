@@ -1,0 +1,84 @@
+# Django
+*.log
+*.pot
+*.pyc
+__pycache__/
+db.sqlite3
+db.sqlite3-journal
+
+# Media files
+/media/
+media/
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# Static files (if collected)
+staticfiles/
+static_root/
+static/
+
+# Virtual Environment
+venv/
+ENV/
+env/
+venv.bak/
+
+# PyCharm / VSCode
+.idea/
+.vscode/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Migrations (optional: keep if you want history)
+**/migrations/**
+!**/migrations/__init__.py
+
+# Production configs
+*.env
+.env*
+.env.local
+secrets.json
+
+# Byte-compiled / optimized
+*.py[cod]
+*$py.class
+
+# Cache
+.cache/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Python egg metadata
+*.egg-info/
+.dist/
+build/
+develop-eggs/
+.eggs/
+sdist/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# pytest
+.pytest_cache/
+htmlcov/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+
+# VSCode Python
+.python-version
+
+# Backup files
+*.bak
+*.swp
+*.tmp

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    body {
+        background: #f5f7fa;
+        font-family: "Poppins", sans-serif;
+    }
+
+    h2 {
+        text-align: center;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    /* Add Course Button */
+    .btn-primary {
+        display: block;
+        width: 200px;
+        margin: 0 auto 20px;
+        font-weight: 600;
+        padding: 10px;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .btn-primary:hover {
+        background: #005dc1;
+    }
+
+    /* Table styling */
+    table {
+        width: 95%;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    table th {
+        background: #007bff;
+        color: white;
+        text-align: center;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    table td {
+        text-align: center;
+        padding: 12px;
+        font-size: 15px;
+        color: #333;
+    }
+
+    table tr:nth-child(even) {
+        background: #f2f6fc;
+    }
+
+    table tr:hover {
+        background: #eef4ff;
+        transition: 0.2s;
+    }
+
+    /* Buttons */
+    .btn-sm {
+        padding: 6px 10px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+    .btn-warning:hover {
+        background: #e0a800 !important;
+    }
+
+    .btn-danger:hover {
+        background: #c82333 !important;
+    }
+</style>
+
+<h2>Courses</h2>
+
+<a href="{% url 'add_course' %}" class="btn btn-primary mb-3">Add New Course</a>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for course in courses %}
+    <tr>
+        <td>{{ course.name }}</td>
+        <td>{{ course.description }}</td>
+        <td>
+            <a href="{% url 'edit_course' course.id %}" class="btn btn-warning btn-sm">Edit</a>
+            <a href="{% url 'delete_course' course.id %}" class="btn btn-danger btn-sm">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="3">No courses found.</td></tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

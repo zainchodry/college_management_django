@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background: #f5f7fa;
+        font-family: "Poppins", sans-serif;
+    }
+
+    h2, h3 {
+        text-align: center;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    /* Table styling */
+    table {
+        width: 95%;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    table th {
+        background: #007bff;
+        color: white;
+        text-align: center;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    table td {
+        text-align: center;
+        padding: 12px;
+        font-size: 15px;
+        color: #333;
+    }
+
+    table tr:nth-child(even) {
+        background: #f2f6fc;
+    }
+
+    table tr:hover {
+        background: #eef4ff;
+        transition: 0.2s;
+    }
+
+    /* Buttons */
+    .btn-sm {
+        padding: 6px 10px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 6px;
+        transition: 0.3s;
+    }
+
+    .btn-success:hover {
+        background: #0d8b3a !important;
+    }
+
+    .btn-danger:hover {
+        background: #c82333 !important;
+    }
+
+    .btn-warning:hover {
+        background: #e0a800 !important;
+    }
+
+    .btn-secondary:hover {
+        background: #5a6268 !important;
+    }
+</style>
+
+<h2>Teacher Dashboard</h2>
+
+<h3>All Course Applications</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Student</th>
+        <th>Course</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for app in applications %}
+    <tr>
+        <td>{{ app.student.full_name }}</td>
+        <td>{{ app.course.name }}</td>
+        <td>{{ app.status|title }}</td>
+        <td>
+            <a href="{% url 'approve_application' app.id %}" class="btn btn-success btn-sm">Approve</a>
+            <a href="{% url 'reject_application' app.id %}" class="btn btn-danger btn-sm">Reject</a>
+            <a href="{% url 'edit_application' app.id %}" class="btn btn-warning btn-sm">Edit</a>
+            <a href="{% url 'delete_application' app.id %}" class="btn btn-secondary btn-sm">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No applications yet.</td></tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

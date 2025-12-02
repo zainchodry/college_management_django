@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    body {
+        background: #f5f7fa;
+        font-family: "Poppins", sans-serif;
+    }
+
+    h2, h3 {
+        text-align: center;
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 16px;
+        text-align: center;
+        color: #444;
+    }
+
+    strong {
+        color: #222;
+    }
+
+    .btn-success {
+        display: block;
+        width: 220px;
+        margin: 10px auto 25px;
+        padding: 10px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .btn-success:hover {
+        background: #0f8a41;
+    }
+
+    table {
+        width: 90%;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.07);
+    }
+
+    table th {
+        background: #007bff;
+        color: white;
+        text-align: center;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    table td {
+        text-align: center;
+        padding: 12px;
+        font-size: 15px;
+        color: #333;
+    }
+
+    table tr:nth-child(even) {
+        background-color: #f2f6fc;
+    }
+
+    table tr:hover {
+        background-color: #e8f1ff;
+        transition: 0.3s;
+    }
+</style>
+
+<h2>Welcome, {{ request.user.username }}</h2>
+
+{% if profile %}
+    <p><strong>Name:</strong> {{ profile.full_name }}</p>
+    <a href="{% url 'student_apply_course' %}" class="btn btn-success mb-3">Apply for Course</a>
+{% else %}
+    <p>Please fill admission form first.</p>
+{% endif %}
+
+<h3>Your Course Applications</h3>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Course</th>
+        <th>Status</th>
+        <th>Applied On</th>
+    </tr>
+
+    {% for app in applications %}
+        <tr>
+            <td>{{ app.course.name }}</td>
+            <td>{{ app.status|title }}</td>
+            <td>{{ app.applied_date }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="3">No applications yet.</td></tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
